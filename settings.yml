@@ -1,0 +1,9 @@
+encyclopedia_category_slug:
+  default: ark-encyclopedia
+  type: string
+encyclopedia_index_topic_id:
+  default: 11
+  type: integer
+show_legacy_wiki_links:
+  default: false
+  type: bool

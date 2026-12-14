@@ -1,0 +1,65 @@
+zh_TW:
+  toolbar_label: 百科操作
+  index_nav_label: 百科目錄導覽
+  assign_section: 設定分類
+  change_section: 更改分類
+  back_to_index: 百科目錄
+  login_to_edit: 登入以編輯
+  edit_index: 編輯目錄
+  edit_article: 編輯條目
+  anonymous_toggle:
+    label: 匿名編輯
+    uploading: 圖片上傳中…
+  view_history: 查看歷史
+  view_history_count: "查看歷史 · %{count}"
+  discussion: 討論
+  discussion_count: "討論 · %{count}"
+  wiki_badge: 協作條目
+  protected_badge: 受保護
+  updated_suffix: 更新
+  contributors_count: "%{count} 位貢獻者"
+  guest_hint: 登入後，具備編輯權限的成員可以修改正文。
+  no_permission_hint: 你目前沒有編輯此 Wiki 的權限。需要本站的 Wiki 編輯權限（預設為信任等級 1 及以上），以及本分類的回覆權限。可先在下方討論提出修改建議。
+  protected_hint: 此條目目前受保護，未開放共同編輯。如需更正，請在下方討論說明，或聯絡站務。
+  protected_can_edit_hint: 此條目受保護，未開放一般成員共同編輯。你仍可使用原生編輯器修改。
+  section_modal:
+    title: 設定條目分類
+    search_label: 搜尋分類
+    search_placeholder: 輸入關鍵字搜尋分類
+    list_label: 分類選項
+    current: 目前
+    auto_badge: 自動
+    auto_hint: 由分類自動收錄
+    empty: 找不到符合的分類
+    loading: 正在載入分類…
+    load_error: 載入分類失敗，請稍後再試。
+    retry: 重試
+    add_section: 新增分類
+    new_section_label: 新分類名稱
+    new_section_placeholder: 輸入新分類名稱
+    new_section_hint: 確定後會建立頂層分類。同名分類會直接沿用。
+    cancel_add: 取消新增
+    save: 確定
+    save_error: 儲存分類失敗，請稍後再試。
+  contributors:
+    title: 貢獻者
+    sources: 查看來源與編輯歷史
+    source_label: 來源
+    source_name: ARK Wiki
+    source_revision: "ARK Wiki · 第 %{id} 版"
+    first_edit: 首次編輯
+    original_updated: 原版更新
+    license_label: 授權條款
+    view_original: 查看原文
+    view_revisions: 歷次修改
+    count: "×%{count}"
+    anonymous: 匿名
+    note: 舊站與本站帳號分開計次，同名也不合併。匿名修改按條目合計，不代表人數。
+    last_edited_prefix: 最後由
+    last_edited_middle: 於
+    last_edited_suffix: 編輯
+  theme_metadata:
+    description: 僅在方舟百科分類首樓與列表弱化個人作者，顯示正文更新時間、貢獻者與最後編輯者。
+    settings:
+      encyclopedia_category_slug: 只在此分類 slug 的首樓啟用。預設 ark-encyclopedia。
+      show_legacy_wiki_links: 讓貢獻者卡片顯示指向舊站 wiki.umall.one 的「查看原文／歷次修改」連結。預設關閉，舊站關停後不要開啟。

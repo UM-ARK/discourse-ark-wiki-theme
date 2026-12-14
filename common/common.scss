@@ -1,0 +1,1037 @@
+.ark-wiki-toolbar,
+.ark-wiki-contributors {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ark-wiki-toolbar {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6em 1em;
+  top: var(--header-offset, 4rem);
+  z-index: 2;
+  margin: 0 0 1.1em;
+  padding: 0.85em 1em 0.95em;
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: 0.75em;
+  box-shadow: 0 8px 24px rgb(0, 0, 0, 0.04);
+}
+
+// 回到百科目錄的分區導覽，獨佔卡片頂部一整行。
+.ark-wiki-toolbar__nav {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.45em;
+  padding: 0 0 0.55em;
+  border-bottom: 1px solid var(--primary-low);
+  font-size: var(--font-down-1);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ark-wiki-toolbar__nav .ark-wiki-toolbar__section-action {
+  margin-inline-start: auto;
+  padding: 0.3em 0.45em;
+  color: var(--tertiary);
+  white-space: nowrap;
+
+  .d-icon {
+    color: currentcolor;
+  }
+}
+
+.ark-wiki-toolbar__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-width: 0;
+  color: var(--primary-high);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  .d-icon {
+    font-size: var(--font-down-1);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--tertiary);
+    text-decoration: underline;
+  }
+}
+
+.ark-wiki-toolbar__nav-separator {
+  color: var(--primary-medium);
+  user-select: none;
+}
+
+.ark-wiki-toolbar__nav-current {
+  min-width: 0;
+  color: var(--tertiary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ark-wiki-toolbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.7em;
+  margin-right: auto;
+  color: var(--primary-high);
+  font-size: var(--font-down-1);
+
+  > * + *::before {
+    content: "·";
+    margin-right: 0.7em;
+    color: var(--primary-medium);
+  }
+}
+
+.ark-wiki-toolbar__updated,
+.ark-wiki-toolbar__people {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ark-wiki-toolbar__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+
+  &.is-wiki {
+    color: var(--tertiary);
+    background: rgb(var(--tertiary-rgb), 0.1);
+  }
+
+  &.is-protected {
+    color: var(--danger);
+    background: rgb(var(--danger-rgb), 0.1);
+  }
+}
+
+.ark-wiki-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+
+.ark-wiki-toolbar__actions .btn,
+.ark-wiki-toolbar__discussion {
+  border-radius: 0.5em;
+}
+
+.ark-wiki-toolbar__discussion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  text-decoration: none;
+}
+
+.ark-wiki-toolbar__count {
+  display: inline-flex;
+  min-width: 1.25em;
+  justify-content: center;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: var(--primary-very-low);
+  font-size: var(--font-down-1);
+}
+
+.ark-wiki-toolbar__hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--primary-high);
+  font-size: var(--font-down-1);
+  line-height: 1.55;
+}
+
+.ark-wiki-contributors {
+  margin: 1.4em 0 0.4em;
+  padding: 1em 1.05em 1.1em;
+  border-top: 1px solid var(--primary-low);
+  background: var(--primary-very-low);
+  border-radius: 0.75em;
+}
+
+.ark-wiki-contributors__title {
+  margin: 0 0 0.35em;
+  font-size: var(--font-up-1);
+  font-weight: 650;
+  color: var(--primary);
+}
+
+.ark-wiki-sources {
+  margin-top: .65rem;
+  font-size: var(--font-down-1);
+  color: var(--primary-high);
+  summary { cursor: pointer; color: var(--tertiary); }
+  &[open] summary { margin-bottom: .55rem; }
+}
+
+.ark-wiki-sources__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .2rem .85rem;
+  margin: 0 0 .55rem;
+  dt {
+    color: var(--primary-medium);
+    font-weight: 500;
+  }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  a { color: var(--tertiary); }
+}
+
+.ark-wiki-sources__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .9rem;
+  margin: 0;
+  a { color: var(--tertiary); }
+}
+
+.ark-wiki-sources__note {
+  margin: .55rem 0 0;
+}
+
+.ark-wiki-contributors__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ark-wiki-contributors__name,
+.ark-wiki-contributors__user {
+  color: var(--primary);
+  font-weight: 550;
+}
+
+.ark-wiki-contributors__user:hover {
+  color: var(--tertiary);
+}
+
+.ark-wiki-contributors__count {
+  color: var(--primary-high);
+  font-variant-numeric: tabular-nums;
+}
+
+.ark-wiki-contributors__last-edit {
+  margin: 0.75em 0 0;
+  color: var(--primary-high);
+  font-size: var(--font-down-1);
+  line-height: 1.55;
+
+  a {
+    font-weight: 550;
+  }
+}
+
+.topic-post.ark-wiki-entry {
+  > article > .row,
+  > .row {
+    display: block;
+  }
+
+  .topic-avatar,
+  .post-avatar,
+  .topic-meta-data {
+    display: none !important;
+  }
+
+  .topic-body {
+    float: none;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .post-info.edits,
+  .post-info.post-date,
+  .last-wiki-edit {
+    display: none !important;
+  }
+
+  .topic-body .cooked {
+    font-size: var(--font-up-1);
+    line-height: 1.72;
+    overflow-x: auto;
+    overflow-wrap: break-word;
+  }
+
+  .topic-body .cooked img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .topic-body .cooked table {
+    max-width: 100%;
+  }
+
+  .topic-body .cooked pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+body.ark-wiki-topic .topic-post.ark-wiki-entry + .topic-post {
+  border-top: 1px solid var(--primary-low);
+  padding-top: 1.25em;
+}
+
+.ark-wiki-topic-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  margin-left: 0.55em;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  visibility: visible;
+
+  &:empty {
+    display: none;
+  }
+
+  .relative-date {
+    display: inline;
+    visibility: visible;
+  }
+}
+
+.topic-list.ark-wiki-topic-list {
+  .topic-list-header .topic-list-data.posters,
+  .topic-list-item .topic-list-data.posters,
+  .topic-list-header .topic-list-data.activity,
+  .topic-list-item .topic-list-data.activity,
+  th.posters,
+  td.posters,
+  th.activity,
+  td.num.activity {
+    display: none;
+  }
+}
+
+.topic-list-item.ark-wiki-topic-item,
+.topic-list-item.category-ark-encyclopedia,
+.latest-topic-list-item.ark-wiki-topic-item,
+.latest-topic-list-item.category-ark-encyclopedia {
+  .topic-list-data.posters,
+  td.posters {
+    .avatar,
+    a,
+    .avatar-flair {
+      visibility: hidden;
+    }
+  }
+
+  .post-activity,
+  td.num.activity a,
+  td.activity .relative-date {
+    visibility: hidden;
+  }
+
+  .topic-item-stats > .pull-right > :not(.ark-wiki-topic-updated) {
+    display: none;
+  }
+
+  .topic-last-activity,
+  .topic-poster,
+  a.poster {
+    display: none;
+  }
+}
+
+html.mobile-view {
+  .topic-post.ark-wiki-entry {
+    .topic-body {
+      width: 100%;
+    }
+  }
+
+  .topic-list-item.ark-wiki-topic-item,
+  .topic-list-item.category-ark-encyclopedia {
+    &:not(.bulk-selecting) .pull-left {
+      display: none;
+    }
+
+    .right,
+    .main-link {
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    .post-activity,
+    .age,
+    .topic-item-stats > .relative-date,
+    .topic-item-stats > time,
+    .topic-item-stats > .pull-right > :not(.ark-wiki-topic-updated) {
+      display: none;
+    }
+  }
+
+  .latest-topic-list-item.ark-wiki-topic-item,
+  .latest-topic-list-item.category-ark-encyclopedia {
+    .topic-poster,
+    a.poster {
+      display: none;
+    }
+
+    .main,
+    .main-link {
+      margin-left: 0;
+    }
+
+    .topic-item-stats > .pull-right > :not(.ark-wiki-topic-updated) {
+      display: none;
+    }
+  }
+}
+
+@media screen and (width <= 700px) {
+  .ark-wiki-toolbar {
+    position: static;
+    padding: 0.75em 0.8em 0.85em;
+    border-radius: 0.6em;
+  }
+
+  .ark-wiki-toolbar__actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ark-wiki-toolbar__actions .btn,
+  .ark-wiki-toolbar__discussion {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .ark-wiki-toolbar__login,
+  .ark-wiki-toolbar__edit {
+    grid-column: 1 / -1;
+  }
+
+  .ark-wiki-contributors {
+    padding: 0.85em 0.8em 1em;
+  }
+
+  .ark-wiki-toolbar__meta {
+    flex-basis: 100%;
+  }
+
+  .ark-wiki-topic-updated {
+    display: flex;
+    margin: 0.2em 0 0;
+    margin-left: 0;
+    white-space: normal;
+  }
+
+  .ark-wiki-contributors__last-edit {
+    overflow-wrap: anywhere;
+  }
+
+  .topic-post.ark-wiki-entry .topic-body .cooked {
+    font-size: var(--font-0);
+  }
+}
+
+.docs-topic .ark-wiki-toolbar,
+.docs-index .ark-wiki-toolbar,
+.doc-category-nav .ark-wiki-toolbar {
+  position: static;
+}
+
+.ark-wiki-contributors__item {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  gap: .45rem;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: .45rem;
+}
+.ark-wiki-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 650;
+  background: #dceaff;
+  color: #215199;
+  &[data-tone="1"] { background: #d5eee7; color: #16635d; }
+  &[data-tone="2"] { background: #ffead2; color: #914912; }
+  &[data-tone="3"] { background: #ede3ff; color: #67459b; }
+  &[data-tone="4"] { background: #ffe1eb; color: #92305a; }
+  &[data-tone="anon"] { background: #e5e9ef; color: #526274; font-size: 13px; }
+}
+.ark-wiki-contributors__count { white-space: nowrap; }
+
+// Keep the original index available to Doc Categories and the native editor.
+body:has(#post_1 .ark-directory) {
+  --topic-body-width: 100%;
+  --topic-post-width: 100%;
+
+  .topic-navigation, .d-toc-wrapper, .d-toc-mini { display: none !important; }
+  .container.posts > .row, .topic-area, .post-stream, #post_1 .topic-body {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  #post_1 {
+    .topic-body {
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      padding-inline: 0;
+    }
+    .ark-wiki-index-bar { order: 1; }
+    .ark-wiki-toolbar { order: 2; }
+    .cooked { order: 3; }
+    .ark-index-source, .topic-avatar, .topic-meta-data, .ark-wiki-contributors,
+    .ark-wiki-toolbar__meta, .ark-wiki-toolbar__hint, .ark-wiki-toolbar__discussion,
+    .ark-wiki-toolbar:not(:has(.ark-wiki-toolbar__edit)) {
+      display: none !important;
+    }
+    .ark-wiki-toolbar {
+      position: static;
+      margin: 0 0 .35rem;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      justify-content: flex-end;
+      font-size: .85rem;
+    }
+  }
+}
+
+.ark-directory {
+  container-type: inline-size;
+  margin: 1rem 0 2rem;
+  color: var(--primary);
+  font-size: 1rem;
+  line-height: 1.5;
+  .ark-searchbar { position: relative; }
+  input.ark-search {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 3.2rem;
+    padding: 0 5rem 0 1rem;
+    margin: 0;
+    background: var(--secondary);
+    border: 1px solid var(--primary-low-mid);
+    border-radius: .65rem;
+    font-size: 1rem;
+    &:focus { outline: 2px solid var(--tertiary); outline-offset: 1px; }
+  }
+  .ark-total {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: .88rem;
+    color: var(--primary-high);
+  }
+  .ark-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin: .65rem 0 1.2rem;
+    border-bottom: 1px solid var(--primary-low);
+    button {
+      background: transparent;
+      color: var(--primary-high);
+      padding: .65rem .15rem;
+      cursor: pointer;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      font: inherit;
+      &[aria-pressed="true"] {
+        color: var(--tertiary);
+        border-color: currentColor;
+        font-weight: 650;
+      }
+    }
+  }
+  .ark-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  section {
+    min-width: 0;
+    padding: 1.1rem;
+    background: var(--secondary);
+    border: 1px solid var(--primary-low);
+    border-radius: .75rem;
+  }
+  .ark-group-name {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 700;
+    font-size: 1.12rem;
+    margin-bottom: .7rem;
+    small { font-size: .8rem; color: var(--primary-medium); font-weight: 500; }
+  }
+  .ark-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem 1.1rem;
+    a { padding: .32rem 0; }
+  }
+  a {
+    color: var(--tertiary);
+    overflow-wrap: anywhere;
+    &:hover { text-decoration: underline; }
+  }
+  .ark-course, .ark-empty { grid-column: 1 / -1; }
+  .ark-courses {
+    margin: 0;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .94rem;
+    th, td { padding: .65rem .55rem; border-bottom: 1px solid var(--primary-low); }
+    th { background: var(--primary-very-low); color: var(--primary-high); font-size: .85rem; }
+    td:first-child { width: 8rem; font-weight: 600; }
+    td:nth-child(2) a { color: var(--primary); }
+    td:last-child { width: 7rem; color: var(--primary-high); font-variant-numeric: tabular-nums; }
+    tbody tr:hover { background: var(--tertiary-very-low); }
+  }
+  @container (max-width: 640px) {
+    .ark-sections { grid-template-columns: minmax(0, 1fr); }
+    section { padding: .9rem; }
+    .ark-courses {
+      th:last-child, td:last-child { display: none; }
+      td:first-child { width: 6rem; }
+      th, td { padding: .6rem .25rem; }
+    }
+  }
+}
+
+body:has(#post_1 .ark-directory) .container.posts {
+  grid-template-columns: minmax(0, 1fr) !important;
+  > .row { grid-column: 1 / -1; }
+}
+
+.ark-wiki-index-bar,
+.ark-wiki-profile,
+.ark-participation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  margin: .85rem 0;
+  font-size: .94rem;
+  color: var(--primary-high);
+  // Glimmer 空區塊仍會留下註解與空白，:empty 擋不住。
+  &:not(:has(*)) { display: none; }
+  ul { width: 100%; list-style: none; padding: 0; margin: 0; }
+  li { padding-block: .35rem; }
+  small { margin-inline-end: .6rem; }
+  a { overflow-wrap: anywhere; }
+}
+.ark-wiki-index-bar {
+  justify-content: space-between;
+  margin: 0 0 1rem;
+  padding: .85rem 1rem;
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: .75rem;
+  .btn { margin: 0; }
+}
+.ark-wiki-index-bar__monthly {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .85rem;
+  strong { color: var(--primary); }
+}
+.ark-wiki-profile {
+  display: block;
+  margin: 1.25rem 0 0;
+  h3 {
+    margin: 0 0 .4rem;
+    font-size: 1.05rem;
+    font-weight: 650;
+  }
+}
+.ark-to-wiki { color: var(--tertiary); }
+
+.ark-wiki-section-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 8rem;
+    color: var(--primary-high);
+  }
+
+  &__search {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__search-label,
+  &__new-label {
+    margin: 0;
+    color: var(--primary-high);
+    font-size: var(--font-down-1);
+    font-weight: 600;
+  }
+
+  &__search-input,
+  &__new-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0 0.75rem;
+    color: var(--primary);
+    background: var(--secondary);
+    border: 1px solid var(--primary-low-mid);
+    border-radius: 0.5rem;
+    font-family: inherit;
+    // 1rem 可避免 iOS 聚焦輸入框時自動放大頁面。
+    font-size: 1rem;
+    line-height: 1.4;
+
+    &::placeholder {
+      color: var(--primary-medium);
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--primary-medium);
+    }
+
+    &:focus-visible {
+      border-color: var(--tertiary);
+      outline: 2px solid var(--tertiary);
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-height: min(46vh, 24rem);
+    margin: 0;
+    padding: 0.1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    box-sizing: border-box;
+    flex: none;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    color: var(--primary);
+    background: var(--secondary);
+    border: 1px solid var(--primary-low);
+    border-radius: 0.55rem;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover {
+      background: var(--primary-very-low);
+      border-color: var(--primary-low-mid);
+    }
+
+    &.is-selected {
+      background: rgb(var(--tertiary-rgb), 0.08);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px rgb(var(--tertiary-rgb), 0.3);
+    }
+
+  }
+
+  &__radio {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--tertiary);
+    cursor: pointer;
+  }
+
+  &__option-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  &__option-name {
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+
+  }
+
+  &__option-tags {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    font-size: var(--font-down-2);
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+
+    &.is-current {
+      color: var(--tertiary);
+      background: rgb(var(--tertiary-rgb), 0.12);
+    }
+
+    &.is-auto {
+      color: var(--primary-high);
+      background: var(--primary-low);
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 1.6rem 0.75rem;
+    color: var(--primary-medium);
+    text-align: center;
+  }
+
+  &__add {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.7rem 0.75rem;
+    background: var(--primary-very-low);
+    border: 1px dashed var(--primary-low-mid);
+    border-radius: 0.55rem;
+
+    &.is-open {
+      background: rgb(var(--tertiary-rgb), 0.06);
+      border-color: rgb(var(--tertiary-rgb), 0.45);
+      border-style: solid;
+    }
+  }
+
+  &__add-button {
+    width: 100%;
+    margin: 0;
+  }
+
+  &__retry {
+    margin: 0;
+  }
+
+  &__new-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__new-input {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  &__cancel-add {
+    flex: none;
+    margin: 0;
+  }
+
+  &__hint {
+    margin: 0;
+    color: var(--primary-high);
+    font-size: var(--font-down-1);
+    line-height: 1.5;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    color: var(--danger);
+    background: rgb(var(--danger-rgb), 0.08);
+    border: 1px solid rgb(var(--danger-rgb), 0.3);
+    border-radius: 0.55rem;
+  }
+
+  &__error-text {
+    margin: 0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  &__error-message {
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    color: var(--danger);
+    background: rgb(var(--danger-rgb), 0.08);
+    border-radius: 0.5rem;
+    font-size: var(--font-down-1);
+    line-height: 1.5;
+  }
+}
+
+.ark-wiki-section-modal__option:has(.ark-wiki-section-modal__radio:focus-visible) {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 1px;
+}
+
+.ark-wiki-section-modal__save,
+.ark-wiki-section-modal__cancel {
+  margin: 0;
+}
+
+@media screen and (width <= 700px) {
+  .ark-wiki-section-modal {
+    gap: 0.75rem;
+
+    &__list {
+      max-height: 40vh;
+    }
+
+    &__option {
+      gap: 0.5rem;
+      padding: 0.6rem 0.65rem;
+    }
+
+    &__option-tags {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    &__new-row {
+      flex-wrap: wrap;
+    }
+
+    &__cancel-add {
+      width: 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ark-wiki-section-modal__option {
+    transition: none;
+  }
+}
+
+.ark-wiki-image-review {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  > img {
+    display: block;
+    max-width: 100%;
+    max-height: 24rem;
+    margin-block: 0.75em;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+}
+
+.ark-wiki-anonymous-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: auto;
+  margin-right: 0.75em;
+  color: var(--primary-high);
+  font-size: var(--font-down-1);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+
+  &__input {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  &__label {
+    font-weight: 500;
+  }
+
+  &:has(.ark-wiki-anonymous-toggle__input:disabled) {
+    cursor: default;
+    opacity: 0.7;
+  }
+}
+
+@media screen and (width <= 700px) {
+  .ark-wiki-anonymous-toggle {
+    order: -1;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    row-gap: 1px;
+    min-height: 40px;
+    margin: 0 auto 0 0;
+
+    &__input {
+      grid-row: 1 / 3;
+    }
+
+    [role="status"] {
+      grid-column: 2;
+      color: var(--primary-high);
+      font-size: var(--font-down-2);
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ARK Wiki",
+  "component": true,
+  "about_url": "https://github.com/UM-ARK/discourse-ark-wiki-theme",
+  "authors": "ARK Harbor",
+  "theme_version": "1.0.0",
+  "minimum_discourse_version": "3.5.0",
+  "modifiers": {
+    "svg_icons": [
+      "pencil",
+      "clock-rotate-left",
+      "lock",
+      "comments",
+      "right-to-bracket",
+      "book-open"
+    ]
+  }
+}
