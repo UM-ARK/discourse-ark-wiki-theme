@@ -92,7 +92,7 @@ function sectionEntries(section) {
   return Array.isArray(section?.links) ? section.links : [];
 }
 
-function entryTopicId(entry) {
+export function entryTopicId(entry) {
   const direct = Number.parseInt(entry?.topic_id, 10);
   if (Number.isInteger(direct) && direct > 0) {
     return direct;

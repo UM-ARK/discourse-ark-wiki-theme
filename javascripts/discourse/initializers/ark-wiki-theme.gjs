@@ -37,6 +37,33 @@ class MobileToggle extends Component {
   </template>
 }
 
+// Documentation 只查目前及父路由的 category，巢狀首帖則放在 _nested.topic。
+// 沿用原生側欄的切換、權限過濾及即時更新，僅補百科頁缺少的分類。
+function supportNestedWikiSidebar(api) {
+  const docs = api.container.lookup("service:doc-category-sidebar");
+  if (!docs || Object.hasOwn(docs, "activeCategory")) {
+    return;
+  }
+  const original = Object.getOwnPropertyDescriptor(
+    Object.getPrototypeOf(docs),
+    "activeCategory"
+  )?.get;
+  if (!original) {
+    return;
+  }
+  Object.defineProperty(docs, "activeCategory", {
+    configurable: true,
+    get() {
+      const current = original.call(this);
+      if (current || this.router.currentRoute?.name !== "topic.fromParams") {
+        return current;
+      }
+      const category = this.router.currentRoute.attributes?._nested?.topic?.category;
+      return category?.slug === encyclopediaSlug() ? category : current;
+    },
+  });
+}
+
 function collapseDocsSidebarByDefault(api) {
   const sidebarState = api.container.lookup("service:sidebar-state");
   if (!sidebarState || sidebarState.isSectionCollapsed._arkWikiCollapsed) {
@@ -57,6 +84,7 @@ function collapseDocsSidebarByDefault(api) {
 }
 
 export default apiInitializer((api) => {
+  supportNestedWikiSidebar(api);
   collapseDocsSidebarByDefault(api);
   api.addTrackedPostProperties(
     "ark_wiki_contributors",

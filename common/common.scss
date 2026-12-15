@@ -242,7 +242,8 @@
   }
 }
 
-.topic-post.ark-wiki-entry {
+.topic-post.ark-wiki-entry,
+body.ark-wiki-topic .nested-view__op-article {
   > article > .row,
   > .row {
     display: block;
@@ -254,7 +255,7 @@
     display: none !important;
   }
 
-  .topic-body {
+  .topic-body, .nested-view__op-body {
     float: none;
     box-sizing: border-box;
     width: 100% !important;
@@ -268,23 +269,23 @@
     display: none !important;
   }
 
-  .topic-body .cooked {
+  :is(.topic-body, .nested-view__op-content) .cooked {
     font-size: var(--font-up-1);
     line-height: 1.72;
     overflow-x: auto;
     overflow-wrap: break-word;
   }
 
-  .topic-body .cooked img {
+  :is(.topic-body, .nested-view__op-content) .cooked img {
     max-width: 100%;
     height: auto;
   }
 
-  .topic-body .cooked table {
+  :is(.topic-body, .nested-view__op-content) .cooked table {
     max-width: 100%;
   }
 
-  .topic-body .cooked pre {
+  :is(.topic-body, .nested-view__op-content) .cooked pre {
     max-width: 100%;
     overflow-x: auto;
   }
@@ -449,7 +450,8 @@ html.mobile-view {
     overflow-wrap: anywhere;
   }
 
-  .topic-post.ark-wiki-entry .topic-body .cooked {
+  .topic-post.ark-wiki-entry .topic-body .cooked,
+  body.ark-wiki-topic .nested-view__op-content .cooked {
     font-size: var(--font-0);
   }
 }
@@ -488,9 +490,42 @@ html.mobile-view {
 .ark-wiki-contributors__count { white-space: nowrap; }
 
 // Keep the original index available to Doc Categories and the native editor.
-body:has(#post_1 .ark-directory) {
+// 巢狀模式的首帖沒有 #post_1，目錄仍須佔滿內容欄。
+body:has(:is(#post_1, .nested-view__op-article) .ark-directory) {
   --topic-body-width: 100%;
   --topic-post-width: 100%;
+
+  // 回覆按鈕留在討論區，避免遮住目錄連結。
+  .nested-view__floating-actions { position: static; }
+  .nested-view {
+    box-sizing: border-box;
+    max-width: none;
+    width: 100%;
+    padding-inline: 0;
+  }
+  .nested-view__header {
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--primary-low);
+  }
+  .nested-view__op { padding-top: 0; }
+  .nested-view__op,
+  .nested-view__op-article {
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .nested-view__op-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .nested-view__op-content > .cooked {
+    padding-top: 0.75rem;
+    padding-inline: min(0.75rem, 2%);
+    box-sizing: border-box;
+    width: 100%;
+  }
 
   .topic-navigation, .d-toc-wrapper, .d-toc-mini { display: none !important; }
   .container.posts > .row, .topic-area, .post-stream, #post_1 .topic-body {
@@ -498,7 +533,7 @@ body:has(#post_1 .ark-directory) {
     max-width: none;
     min-width: 0;
   }
-  #post_1 {
+  :is(#post_1, .nested-view__op-article) {
     .topic-body {
       display: flex;
       flex-direction: column;

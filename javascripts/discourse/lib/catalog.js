@@ -4,6 +4,7 @@ import dates from "./course-dates";
 import {
   consumeIndexFilter,
   encyclopediaCategory,
+  entryTopicId,
   isEncyclopediaFirstPost,
 } from "./ark-wiki";
 
@@ -50,6 +51,8 @@ export default function catalog(element, helper) {
     return;
   }
   const category = encyclopediaCategory(post);
+  // Documentation 可能將分類介紹帖自動放進「待分類」。
+  const aboutId = entryTopicId({ href: category?.topic_url });
   const groups = [];
   function addSection(section, parent = "") {
     const name = [parent, section.text].filter(Boolean).join(" / ") || "其他條目";
@@ -71,8 +74,8 @@ export default function catalog(element, helper) {
       if (!url || url.origin !== location.origin || !url.pathname.startsWith("/t/")) {
         continue;
       }
-      const id = entry.topic_id ?? url.pathname.match(/^\/t\/(?:[^/]+\/)?(\d+)/)?.[1];
-      if (Number(id) !== Number(settings.encyclopedia_index_topic_id)) {
+      const id = entryTopicId(entry);
+      if (id !== Number(settings.encyclopedia_index_topic_id) && (!aboutId || id !== aboutId)) {
         items.push({ title: entry.text, href: url.href });
       }
     }
