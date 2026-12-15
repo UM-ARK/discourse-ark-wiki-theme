@@ -561,6 +561,11 @@ body:has(:is(#post_1, .nested-view__op-article) .ark-directory) {
   }
 }
 
+// 正式站訪客預設使用較小字級。目錄沿用正常字級，登入後尊重個人偏好。
+html.anon.text-size-smaller:has(.ark-directory) {
+  font-size: 100%;
+}
+
 .ark-directory {
   container-type: inline-size;
   margin: 1rem 0 2rem;
